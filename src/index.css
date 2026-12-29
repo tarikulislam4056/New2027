@@ -1,0 +1,477 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-slate-900 antialiased selection:bg-blue-500 selection:text-white font-sans;
+    font-size: 17px;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button,
+  a,
+  select,
+  input,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* Print Optimization */
+@media print {
+  @page {
+    margin: 6mm 8mm;
+    size: auto;
+  }
+
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 1. HIDE ALL UI/BACKGROUND/APP SHELL ELEMENTS */
+  .no-print,
+  .print-hide,
+  .print\:hidden,
+  aside,
+  nav,
+  header,
+  footer,
+  main,
+  button,
+  select,
+  input,
+  textarea {
+    display: none !important;
+  }
+
+  /* 2. ISOLATE ROOT & PRINT CONTAINER */
+  #root {
+    display: block !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+    background: transparent !important;
+  }
+
+  /* When modal is printing */
+  .fixed.inset-0 {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .print\:overflow-visible {
+    overflow: visible !important;
+  }
+
+  /* Modal cards and printable documents */
+  .printable-document-container,
+  .printable-report,
+  .printable-invoice,
+  .printable-voucher,
+  .printable-statement,
+  .printable-receipt,
+  .printable-barcodes {
+    box-shadow: none !important;
+    border-color: #000000 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-inside: auto !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  /* Force light-mode colors for printing to resolve dark-mode variables rendering black boxes */
+  body, html, #root, [class*="bg-zinc-50"], [class*="bg-zinc-100"], [class*="bg-zinc-200"] {
+    --color-zinc-50: #fafafa !important;
+    --color-zinc-100: #f4f4f5 !important;
+    --color-zinc-200: #e4e4e7 !important;
+    --color-zinc-300: #d4d4d8 !important;
+    --color-zinc-400: #a1a1aa !important;
+    --color-zinc-500: #71717a !important;
+    --color-zinc-600: #52525b !important;
+    --color-zinc-700: #3f3f46 !important;
+    --color-zinc-800: #27272a !important;
+    --color-zinc-900: #18181b !important;
+  }
+
+  .bg-zinc-50, [class*="bg-zinc-50"] {
+    background-color: #fafafa !important;
+  }
+  .bg-zinc-100, [class*="bg-zinc-100"] {
+    background-color: #f4f4f5 !important;
+  }
+  .bg-zinc-200, [class*="bg-zinc-200"] {
+    background-color: #e4e4e7 !important;
+  }
+  .bg-zinc-300, [class*="bg-zinc-300"] {
+    background-color: #d4d4d8 !important;
+  }
+  .bg-slate-50, [class*="bg-slate-50"] {
+    background-color: #f8fafc !important;
+  }
+  .bg-slate-100, [class*="bg-slate-100"] {
+    background-color: #f1f5f9 !important;
+  }
+  .text-zinc-500 {
+    color: #71717a !important;
+  }
+  .text-zinc-600 {
+    color: #52525b !important;
+  }
+  .text-zinc-700 {
+    color: #3f3f46 !important;
+  }
+  .text-zinc-800 {
+    color: #27272a !important;
+  }
+  .text-zinc-900 {
+    color: #18181b !important;
+  }
+  .border-zinc-200 {
+    border-color: #e4e4e7 !important;
+  }
+  .border-zinc-300 {
+    border-color: #d4d4d8 !important;
+  }
+}
+
+/* ========================================================================= */
+/* SR & DSR Portal — Tactile 3D UI Design System (Scoped, Light & Dark Mode) */
+/* ========================================================================= */
+.srdsr-3d-portal {
+  background-color: #edf2f9;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% -10%, rgba(59, 130, 246, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 4%, rgba(16, 185, 129, 0.10), transparent 58%),
+    linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.dark .srdsr-3d-portal {
+  background-color: #060b16;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% -10%, rgba(59, 130, 246, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 4%, rgba(16, 185, 129, 0.14), transparent 58%),
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.srdsr-3d-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fc 100%);
+  box-shadow:
+    6px 0 24px -10px rgba(15, 23, 42, 0.16),
+    inset -1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .srdsr-3d-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #09101f 100%);
+  box-shadow:
+    8px 0 28px -10px rgba(0, 0, 0, 0.65),
+    inset -1px 0 0 rgba(148, 163, 184, 0.12);
+}
+
+.srdsr-3d-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 247, 252, 0.96) 100%);
+  box-shadow:
+    0 4px 14px -8px rgba(15, 23, 42, 0.14),
+    0 1px 0 rgba(148, 163, 184, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .srdsr-3d-header {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.97) 0%, rgba(9, 16, 31, 0.96) 100%);
+  box-shadow:
+    0 6px 18px -10px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(51, 65, 85, 0.65),
+    inset 0 1px 0 rgba(148, 163, 184, 0.12);
+}
+
+/* Tactile 3D Hero Command Deck */
+.portal-3d-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 52%, #0f172a 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 5px 0 #091122,
+    0 14px 28px -14px rgba(15, 23, 42, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.5);
+  contain: layout style;
+}
+
+.dark .portal-3d-hero {
+  background: linear-gradient(135deg, #0f1b33 0%, #172e54 52%, #0c1629 100%);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  box-shadow:
+    0 5px 0 #030712,
+    0 20px 44px -14px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(147, 197, 253, 0.26);
+}
+
+/* Extruded 3D Monogram Cube */
+.portal-3d-emblem {
+  background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 1px solid rgba(191, 219, 254, 0.45);
+  box-shadow:
+    0 4px 0 #1e3a8a,
+    0 12px 22px -6px rgba(37, 99, 235, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  transform: perspective(600px) rotateY(-8deg) rotateX(6deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-3d-emblem:hover {
+  transform: perspective(600px) rotateY(0deg) rotateX(0deg) translateY(-2px);
+}
+
+/* Primary Layered 3D Panel Surface */
+.portal-3d-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 0 rgba(203, 213, 225, 0.9),
+    0 12px 24px -16px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  contain: layout style;
+}
+
+.dark .portal-3d-surface {
+  background: linear-gradient(180deg, #111c33 0%, #0c1526 100%);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  box-shadow:
+    0 4px 0 #030712,
+    0 14px 28px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(148, 163, 184, 0.14);
+}
+
+/* Floating 3D KPI Tile */
+.portal-3d-kpi {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%);
+  border: 1px solid rgba(203, 213, 225, 0.95);
+  border-radius: 0.9rem;
+  box-shadow:
+    0 4px 0 rgba(191, 203, 220, 0.95),
+    0 10px 20px -12px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  contain: layout style;
+  transition: transform 110ms ease-out;
+}
+
+.portal-3d-kpi:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 7px 0 rgba(180, 194, 214, 0.95),
+    0 20px 30px -14px rgba(15, 23, 42, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.dark .portal-3d-kpi {
+  background: linear-gradient(180deg, #15233d 0%, #0d172a 100%);
+  border: 1px solid rgba(71, 85, 105, 0.65);
+  box-shadow:
+    0 4px 0 #020617,
+    0 14px 28px -12px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(148, 163, 184, 0.18);
+}
+
+.dark .portal-3d-kpi:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 7px 0 #020617,
+    0 22px 34px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(147, 197, 253, 0.22);
+}
+
+/* Raised 3D Sub-Tile (Dispatch Strip) */
+.portal-3d-subtile {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 3px 0 rgba(203, 213, 225, 0.85),
+    0 6px 14px -10px rgba(15, 23, 42, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  contain: layout style;
+  transition: transform 100ms ease-out;
+}
+
+.portal-3d-subtile:hover {
+  transform: translateY(-2px);
+}
+
+.dark .portal-3d-subtile {
+  background: linear-gradient(180deg, #162440 0%, #0e182d 100%);
+  border: 1px solid rgba(71, 85, 105, 0.6);
+  box-shadow:
+    0 3px 0 #020617,
+    0 10px 20px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(148, 163, 184, 0.14);
+}
+
+/* Physical Extruded 3D Buttons */
+.portal-3d-btn-primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 1px solid rgba(191, 219, 254, 0.35);
+  box-shadow:
+    0 3px 0 #1e40af,
+    0 8px 14px -6px rgba(37, 99, 235, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 90ms ease-out;
+}
+
+.portal-3d-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 #1e40af,
+    0 12px 18px -6px rgba(37, 99, 235, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.portal-3d-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #1e40af,
+    0 3px 8px -4px rgba(37, 99, 235, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.portal-3d-btn-secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+  border: 1px solid rgba(203, 213, 225, 0.95);
+  box-shadow:
+    0 3px 0 rgba(180, 194, 214, 0.95),
+    0 5px 10px -6px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 90ms ease-out;
+}
+
+.portal-3d-btn-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.portal-3d-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(180, 194, 214, 0.95);
+}
+
+.dark .portal-3d-btn-secondary {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(71, 85, 105, 0.85);
+  box-shadow:
+    0 3px 0 #020617,
+    0 8px 14px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(148, 163, 184, 0.18);
+}
+
+.dark .portal-3d-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #020617;
+}
+
+/* Raised 3D Active Sidebar Item */
+.portal-3d-nav-active {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow:
+    0 3px 0 #020617,
+    0 8px 16px -6px rgba(15, 23, 42, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dark .portal-3d-nav-active {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  border: 1px solid rgba(191, 219, 254, 0.35);
+  box-shadow:
+    0 3px 0 #1e3a8a,
+    0 10px 18px -6px rgba(37, 99, 235, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-3d-kpi,
+  .portal-3d-subtile,
+  .portal-3d-emblem,
+  .portal-3d-btn-primary,
+  .portal-3d-btn-secondary {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .srdsr-3d-portal {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .portal-3d-surface,
+  .portal-3d-kpi,
+  .portal-3d-subtile,
+  .portal-3d-hero {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    transform: none !important;
+  }
+}
